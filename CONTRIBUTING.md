@@ -19,6 +19,12 @@ This project currently uses Gradle `8.14.3` and targets Java `21`.
 3. Keep schema changes backward compatible unless the change is intentionally breaking and agreed in advance.
 4. Run `./gradlew clean check` before opening a pull request.
 5. Review generated sources in `build/generated-main-avro-java` and confirm the output matches the intended API.
+6. Run `python3 scripts/check_generation.py` after generation or packaging changes.
+
+Keep identical filenames in separate source subdirectories and use distinct
+namespaces for their record types. Generation preserves the directory tree.
+Build validation checks syntax and compilation, not compatibility against a
+previous release; document the writer/reader comparison separately.
 
 ## Pull Requests
 

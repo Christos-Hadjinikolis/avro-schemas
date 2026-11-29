@@ -5,6 +5,13 @@
 
 📦 Canonical Avro schemas used as shared data contracts across projects.
 
+![Avro IDL to JSON schema to generated Java](docs/images/schema-pipeline.svg)
+
+This is a small reference build for versioned data contracts. It demonstrates
+IDL validation and Java generation; it does not publish packages or run a
+schema registry. The [companion article](https://christos-hadjinikolis.github.io/2023/11/07/avro-schema-management.html)
+explores the wider schema-management workflow.
+
 ## ✨ Why This Repo Exists
 
 This repository is the source of truth for schema definitions written in Avro IDL.
@@ -64,6 +71,24 @@ See the full example in [`src/main/avro/Example.avdl`](src/main/avro/Example.avd
 - Prefer additive, backward-compatible schema changes.
 - Treat breaking changes as exceptional and document them clearly in the pull request.
 - Call out downstream consumers that need to coordinate with the change.
+
+`check` validates generation and Java compilation. It does **not** compare a
+schema with an earlier released version. Review writer/reader compatibility
+explicitly before a rollout; compilation alone cannot prove compatibility.
+
+Nested source paths are preserved in generated JSON, so `orders/Event.avdl`
+and `billing/Event.avdl` produce separate outputs. Use distinct Avro namespaces
+when their records share a name. The `.avpr` directory name is historical;
+schema declarations produce JSON schema content there.
+
+Run the isolated generation regression fixture with:
+
+```bash
+python3 scripts/check_generation.py
+```
+
+It builds two schemas with the same filename in different namespaces and
+checks that the source JAR contains both generated classes without duplicates.
 
 ## 🗂️ Repository Layout
 

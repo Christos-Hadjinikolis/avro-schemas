@@ -63,7 +63,10 @@ tasks.register("generateAvroProtocol") {
         outputDir.mkdirs()
 
         avdlFiles.files.sort().each { avdlFile ->
-            def outputFile = new File(outputDir, avdlFile.name.replace(".avdl", ".avpr"))
+            // Preserve source paths: different namespaces may use the same filename.
+            def relativePath = avroSourceDir.toPath().relativize(avdlFile.toPath()).toString()
+            def outputFile = new File(outputDir, relativePath.replaceFirst(/\.avdl$/, ".avpr"))
+            outputFile.parentFile.mkdirs()
             execOperations.javaexec {
                 classpath = configurations.avroTools
                 mainClass = "org.apache.avro.tool.Main"
@@ -102,32 +105,4 @@ tasks.register("sourcesJar", Jar) {
     dependsOn(tasks.named("generateAvroJava"))
     from(sourceSets.main.allSource)
     from("src/main/avro")
-    from(generatedAvroJavaDir)
 }
-
-// TODO: Define once Artifact repo is setup
-//publishing {
-//
-//    repositories {
-//        // e.g.
-//        maven {
-//            name    "Deploy"
-//            url     "..."
-//            credentials {
-//                username = "user"
-//                password = "password"
-//            }
-//        }
-//
-//    }
-//    publications {
-//
-//        mavenJava(MavenPublication) {
-//            from        components.java
-//            artifact    sourcesJar {
-//                classifier "sources"
-//            }
-//        }
-//
-//    }
-//}
