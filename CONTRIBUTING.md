@@ -10,7 +10,7 @@
 ./gradlew clean check
 ```
 
-This project currently uses Gradle `8.14.3` and targets Java `21`.
+This project currently uses Gradle `9.4.1` and targets Java `21`.
 
 ## Making Schema Changes
 
