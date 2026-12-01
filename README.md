@@ -101,8 +101,9 @@ build/generated-main-avro-java/  Generated Java sources
 ## 🛠️ Tooling Notes
 
 - Use the repository Gradle wrapper rather than a globally installed Gradle version.
-- The build now targets Java `21` and Gradle `8.14.3`.
-- Gradle supports Java 21 starting with Gradle `8.5`, and the current `8.14.x` patch line keeps the repository on a current Java 21-capable release.
+- The build targets Java `21` and Gradle `9.4.1`.
+- The wrapper and CI use the same Java 21 toolchain. Run both the main build
+  and `python3 scripts/check_generation.py` when upgrading Gradle.
 - Install the Apache Avro Support plugin for a better editor experience:
   https://plugins.jetbrains.com/plugin/7971-apache-avro-support
 
